@@ -8,11 +8,11 @@ This guide configures your Mac for screen sharing across your local network usin
 
 ## Required macOS Settings
 
-| Service | Purpose |
-|---------|---------|
-| **File Sharing** | Network discovery and file access |
+| Service               | Purpose                           |
+| --------------------- | --------------------------------- |
+| **File Sharing**      | Network discovery and file access |
 | **Remote Management** | Apple Remote Desktop + VNC access |
-| **Screen Sharing** | Native Mac-to-Mac sharing |
+| **Screen Sharing**    | Native Mac-to-Mac sharing         |
 
 ## Quick Start
 
@@ -37,11 +37,11 @@ If you prefer to configure manually:
 
 Enable the following three services:
 
-| Service | Status | Purpose |
-|---------|--------|---------|
-| **File Sharing** | ✅ On | Enables SMB/AFP file access and network discovery |
-| **Remote Management** | ✅ On | Enables Apple Remote Desktop and VNC access |
-| **Screen Sharing** | ✅ On | Enables native Mac Screen Sharing via Bonjour |
+| Service               | Status | Purpose                                           |
+| --------------------- | ------ | ------------------------------------------------- |
+| **File Sharing**      | ✅ On  | Enables SMB/AFP file access and network discovery |
+| **Remote Management** | ✅ On  | Enables Apple Remote Desktop and VNC access       |
+| **Screen Sharing**    | ✅ On  | Enables native Mac Screen Sharing via Bonjour     |
 
 > **Note:** Remote Management supersedes Screen Sharing for VNC functionality. If Remote Management is enabled, Screen Sharing settings are inherited from Remote Management configuration.
 
@@ -61,6 +61,7 @@ Enable the following three services:
 ### Step 4: Note Your Connection Details
 
 Your Mac displays connection information:
+
 - **Screen Sharing: On** with your computer's address
 - Example: `vnc://192.168.1.100` or `vnc://YourMac.local`
 
@@ -69,6 +70,7 @@ Your Mac displays connection information:
 ### From Another Mac
 
 **Method 1: Finder Network Discovery**
+
 1. Open **Finder**
 2. Press `Cmd + Shift + K` or go to **Go → Network**
 3. Your Mac should appear in the network browser
@@ -76,12 +78,14 @@ Your Mac displays connection information:
 5. Enter your Mac login credentials when prompted
 
 **Method 2: Direct Connection**
+
 1. Open **Screen Sharing.app** (in `/System/Library/CoreServices/Applications/`)
 2. Enter: `vnc://192.168.1.xxx` (replace with actual IP)
 3. Or enter: `vnc://YourComputerName.local`
 4. Authenticate with Mac login credentials
 
 **Method 3: Spotlight**
+
 1. Press `Cmd + Space` to open Spotlight
 2. Type `vnc://192.168.1.xxx`
 3. Press Enter to open Screen Sharing
@@ -89,11 +93,13 @@ Your Mac displays connection information:
 ### From Windows
 
 **Recommended VNC Clients:**
+
 - [RealVNC Viewer](https://www.realvnc.com/en/connect/download/viewer/) (free)
 - [TightVNC](https://www.tightvnc.com/)
 - [UltraVNC](https://uvnc.com/)
 
 **Connection Steps:**
+
 1. Download and install a VNC client
 2. Open the VNC client
 3. Enter the connection address: `192.168.1.xxx:5900`
@@ -105,6 +111,7 @@ Your Mac displays connection information:
 **Recommended VNC Clients:**
 
 **Remmina** (most popular):
+
 ```bash
 # Ubuntu/Debian
 sudo apt install remmina remmina-plugin-vnc
@@ -117,16 +124,19 @@ sudo pacman -S remmina
 ```
 
 **Vinagre** (GNOME):
+
 ```bash
 sudo apt install vinagre
 ```
 
 **TigerVNC**:
+
 ```bash
 sudo apt install tigervnc-viewer
 ```
 
 **Connection Steps:**
+
 1. Open your VNC client
 2. Create a new connection:
    - Protocol: VNC
@@ -154,11 +164,11 @@ Or check in System Settings → Wi-Fi → Details → TCP/IP
 
 ## Ports and Protocols
 
-| Service | Port | Protocol | Used By |
-|---------|------|----------|---------|
-| Screen Sharing (VNC) | 5900 | TCP | All platforms |
-| Bonjour/mDNS | 5353 | UDP | Mac discovery |
-| Apple Remote Desktop | 3283 | TCP/UDP | Mac ARD |
+| Service              | Port | Protocol | Used By       |
+| -------------------- | ---- | -------- | ------------- |
+| Screen Sharing (VNC) | 5900 | TCP      | All platforms |
+| Bonjour/mDNS         | 5353 | UDP      | Mac discovery |
+| Apple Remote Desktop | 3283 | TCP/UDP  | Mac ARD       |
 
 ## Troubleshooting
 
@@ -192,6 +202,7 @@ Or check in System Settings → Wi-Fi → Details → TCP/IP
 ### Screen Sharing Grayed Out
 
 On macOS Ventura and later, you may need to:
+
 1. Go to System Settings → Privacy & Security → Screen Recording
 2. Ensure relevant apps have permission
 
@@ -205,16 +216,19 @@ On macOS Ventura and later, you may need to:
 ## Security Recommendations
 
 ### Network Security
+
 - Only enable Screen Sharing on trusted networks
 - Disable when not in use
 - Consider using a VPN for remote access over the internet
 
 ### Password Security
+
 - Use a strong, unique VNC password
 - Different from your Mac login password
 - At least 8 characters with mixed case and numbers
 
 ### Access Control
+
 Instead of "All users," limit access to specific users:
 
 ```bash
@@ -230,6 +244,7 @@ sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resourc
 ## Command-Line Reference
 
 ### Enable Screen Sharing
+
 ```bash
 sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
     -activate \
@@ -239,18 +254,21 @@ sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resourc
 ```
 
 ### Set VNC Password
+
 ```bash
 sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
     -configure -clientopts -setvncpw -vncpw "yourpassword"
 ```
 
 ### Disable Screen Sharing
+
 ```bash
 sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
     -deactivate -configure -access -off
 ```
 
 ### Check Status
+
 ```bash
 # Check if service is running
 /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart \
@@ -275,4 +293,3 @@ ssh -L 5901:localhost:5900 username@your-mac-ip
 
 - [Apple Support: Share the screen of another Mac](https://support.apple.com/guide/mac-help/share-the-screen-of-another-mac-mh14066/mac)
 - [Apple Remote Desktop Administrator's Guide](https://support.apple.com/guide/remote-desktop/welcome/mac)
-
